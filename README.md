@@ -5,11 +5,9 @@
 </p>
 
 <p align="center">
-  🤗 <a href="#training-data">Training Data</a>
+  🤗 <a href="https://huggingface.co/datasets/SnowRainsdy/HalluWord">Benchmark</a>
   &nbsp; | &nbsp;
-  📊 <a href="#benchmark">Benchmark</a>
-  &nbsp; | &nbsp;
-  🤖 <a href="#models">Models</a>
+  🤖 <a href="https://huggingface.co/SnowRainsdy/OmniDetect-27B">Models</a>
   &nbsp; | &nbsp;
   💻 <a href="#evaluation">Evaluation</a>
 </p>
@@ -28,6 +26,8 @@ Native responses from six heterogeneous VLMs with word-level hallucination annot
 
 ### Benchmark
 
+[Hugging Face](https://huggingface.co/datasets/SnowRainsdy/HalluWord)
+
 **1,500 shared image–question pairs · 9,000 responses · 6 VLMs**
 
 The benchmark spans five source datasets and ten question categories, with an equal split of AI-generated and non-AI-generated images. It contains 87,471 annotated word units with binary labels and character spans.
@@ -37,7 +37,7 @@ The benchmark spans five source datasets and ten question categories, with an eq
 ### Models
 
 - **OmniProbe:** aligns heterogeneous hidden states to reuse a frozen source probe across VLMs.
-- **OmniDetect:** uses a shared post-trained VLM to detect hallucinated words in responses from different generators.
+- **[OmniDetect](https://huggingface.co/SnowRainsdy/OmniDetect-27B):** uses a shared post-trained VLM to detect hallucinated words in responses from different generators.
 
 ## 📂 Project Structure
 
@@ -49,8 +49,10 @@ probe_methods/
   halluword/               Shared feature extraction and evaluation utilities
 vlm_methods/
   zero_shot/               Prompt-based VLM evaluation
-  omnidetect/              OmniDetect evaluation
+  omnidetect/              OmniDetect SFT, KL distillation, and evaluation
   common/                  Shared data loading and metrics
+third_party/
+  ms-swift/                LoRA integration
 ```
 
 <a id="evaluation"></a>
@@ -62,7 +64,7 @@ vlm_methods/
 | Linear, MM, SAPLMA, MLP, BiGRU, HalLocalizer, CPS, Lyapunov | [Probe evaluation](probe_methods/README.md) |
 | OmniProbe | [Cross-model evaluation](probe_methods/omniprobe/README.md) |
 | Zero-shot VLMs | [Prompt-based evaluation](vlm_methods/zero_shot/README.md) |
-| OmniDetect | [OmniDetect evaluation](vlm_methods/omnidetect/README.md) |
+| OmniDetect | [OmniDetect training and evaluation](vlm_methods/omnidetect/README.md) |
 
 Follow the installation and test commands in each method's guide. Probe methods use the response generator's hidden states; VLM-based detectors take the image, question, and existing response as input.
 

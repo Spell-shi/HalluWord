@@ -26,5 +26,3 @@ __pycache__/
 .env
 .env.*
 .DS_Store
-._*
-__MACOSX/

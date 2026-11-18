@@ -4,6 +4,20 @@
 
 图片分为 AI 生成与非 AI 生成两组，各 750 道题。题目来自 A-OKVQA、MMVP、CV-Bench、HaloQuest 和 VHTest，覆盖数量、空间关系、存在性、颜色、形状、文字识别、大小、识别、动作与状态、推理与知识十类问题。
 
+## 获取图片
+
+[Hugging Face 数据集](https://huggingface.co/datasets/SnowRainsdy/HalluWord)
+
+在项目根目录执行：
+
+```bash
+pip install datasets huggingface_hub
+hf auth login
+python benchmark/download_images.py
+```
+
+也可通过 `--parquet /path/to/data/test-*.parquet` 读取已下载的 Parquet 文件。
+
 ## 文件说明
 
 - `images/`：1,500 张图片。

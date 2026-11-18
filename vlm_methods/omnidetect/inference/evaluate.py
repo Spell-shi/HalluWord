@@ -1,17 +1,21 @@
 from pathlib import Path
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 import argparse,json
 import torch
 from common.data import dataset,image,dump,report
-from omnidetect.model import load_model
-from omnidetect.encoding import encode
-ROOT=Path(__file__).resolve().parent
+from omnidetect.shared.model import load_model
+from omnidetect.shared.encoding import encode
+ROOT=Path(__file__).resolve().parents[1]
 
 def main(a):
     from transformers import AutoProcessor
     torch.set_num_threads(4);torch.manual_seed(0);torch.backends.cuda.matmul.allow_tf32=False
-    config=json.loads((ROOT/'config.json').read_text())
+    config_path=Path(a.config) if a.config else Path(a.weights)/'config.json'
+    if not config_path.is_file():
+        if a.config: raise FileNotFoundError(config_path)
+        config_path=ROOT/'configs/inference.json'
+    config=json.loads(config_path.read_text())
     rows,gold=dataset(a.benchmark,a.generator,a.limit,a.ids)
     out=Path(a.output);out.mkdir(parents=True,exist_ok=False)
     processor=AutoProcessor.from_pretrained(a.model_path,local_files_only=True,max_pixels=config['max_image_pixels'])
@@ -34,5 +38,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     for n in ['benchmark','model-path','output']:p.add_argument('--'+n,required=True)
     p.add_argument('--weights',default=str(ROOT/'weights'));p.add_argument('--device',default='cuda:0')
-    p.add_argument('--generator');p.add_argument('--limit',type=int,default=0);p.add_argument('--ids')
+    p.add_argument('--config');p.add_argument('--generator');p.add_argument('--limit',type=int,default=0);p.add_argument('--ids')
     main(p.parse_args())

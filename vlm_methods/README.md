@@ -1,7 +1,7 @@
-# VLM 检测测试
+# VLM 幻觉检测
 
 - [zero_shot/](zero_shot/README.md)：固定提示词的 VLM 检测。
-- [omnidetect/](omnidetect/README.md)：OmniDetect-27B 分类头检测。
+- [omnidetect/](omnidetect/README.md)：OmniDetect-27B 训练、蒸馏和测试。
 - `common/`：公共数据读取、图片处理与指标。
 
 两种方法均使用相邻 `../benchmark`，输入图片、问题和原生回答。
