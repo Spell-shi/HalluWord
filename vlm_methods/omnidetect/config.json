@@ -1,0 +1,11 @@
+{
+  "backbone": "Qwen3.8-27B",
+  "hidden_size": 5120,
+  "num_hidden_layers": 64,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.0,
+  "threshold": 0.4,
+  "max_image_pixels": 1048576,
+  "max_sequence_length": 8192
+}

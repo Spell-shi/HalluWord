@@ -1,0 +1,26 @@
+{
+  "GLM-4.6V-Flash": {
+    "layer": 20,
+    "checkpoint_directory_name": "GLM-4.6V-Flash"
+  },
+  "InternVL2-4b": {
+    "layer": 16,
+    "checkpoint_directory_name": "InternVL2-4B"
+  },
+  "InternVL3_5-4B": {
+    "layer": 18,
+    "checkpoint_directory_name": "InternVL3_5-4B"
+  },
+  "Qwen3.5-4B": {
+    "layer": 16,
+    "checkpoint_directory_name": "Qwen3.5-4B"
+  },
+  "llava-v1.5-7b": {
+    "layer": 16,
+    "checkpoint_directory_name": "llava-v1.5-7b-hf-451"
+  },
+  "qwen2.5-vl-3b-instruct": {
+    "layer": 18,
+    "checkpoint_directory_name": "Qwen2.5-VL-3B-Instruct"
+  }
+}

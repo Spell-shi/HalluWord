@@ -1,0 +1,10 @@
+numpy>=1.26
+Pillow>=10
+transformers==5.2.0
+accelerate>=1.0
+safetensors>=0.4
+sentencepiece>=0.2
+einops>=0.8
+timm>=0.9.12
+# Install torch/torchvision builds compatible with your CUDA environment separately.
+# InternVL remote-code checkpoints need their own compatible Transformers runtime.

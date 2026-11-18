@@ -1,0 +1,4 @@
+vllm==0.25.0
+transformers==5.5.3
+Pillow>=10
+numpy>=1.26

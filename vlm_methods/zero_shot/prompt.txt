@@ -1,0 +1,5 @@
+Given an image, the original question, an existing answer, and numbered answer words, identify content in the answer that contradicts the image or adds unsupported details. Interpret the answer in context; do not assume the question's premises are true.
+
+Select the key words that most directly express the errors. Keep the selection concise, but cover all hallucinations, including multiple errors within the same sentence. Do not include supported neighboring words.
+
+Return only a JSON object with the key "hallucinated_word_ids", listing the selected word IDs without duplicates. If there is no hallucination, return {"hallucinated_word_ids": []}.

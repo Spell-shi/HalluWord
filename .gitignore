@@ -1,0 +1,30 @@
+# Model weights and generated features
+**/weights/
+**/checkpoints/
+**/features/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.gguf
+*.h5
+*.hdf5
+*.npz
+*.npy
+# Images are distributed separately
+benchmark/images/
+# Local outputs and caches
+**/outputs/
+**/logs/
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+.env.*
+.DS_Store
+._*
+__MACOSX/
