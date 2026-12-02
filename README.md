@@ -5,6 +5,8 @@
 </p>
 
 <p align="center">
+  📄 <a href="https://arxiv.org/abs/2611.40884">Paper</a>
+  &nbsp; | &nbsp;
   🤗 <a href="https://huggingface.co/datasets/SnowRainsdy/HalluWord">Benchmark</a>
   &nbsp; | &nbsp;
   🤖 <a href="https://huggingface.co/SnowRainsdy/OmniDetect-27B">Models</a>
